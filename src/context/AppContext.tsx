@@ -54,6 +54,8 @@ function useAppState() {
   const [dataLoading, setDataLoading] = useState(false);
   const [isAuthenticated, setAuthenticated] = useState(false);
   const [dataError, setDataError] = useState('');
+  const [catalogError, setCatalogError] = useState('');
+  const [catalogLoading, setCatalogLoading] = useState(false);
   const [catalogRows, setCatalog] = useState<CatalogRow[]>([]);
   const [dataRecords, setRecords] = useState<DataRecord[]>([]);
   const [enrollments, setEnrollments] = useState<any[]>([]);
@@ -79,7 +81,16 @@ function useAppState() {
 
   const fetchCatalog = async () => {
     const owner = activeUser.current;
-    if (supabase) { const result = await catalog(); if (activeUser.current === owner) setCatalog(result); }
+    if (!supabase) { setCatalogError('Published courses are temporarily unavailable.'); return; }
+    setCatalogLoading(true); setCatalogError('');
+    try {
+      const result = await catalog();
+      if (activeUser.current === owner) setCatalog(result);
+    } catch (error) {
+      if (activeUser.current === owner) setCatalogError(errorMessage(error));
+    } finally {
+      if (activeUser.current === owner) setCatalogLoading(false);
+    }
   };
   const fetchMemberData = async (userId: string) => {
     const results = await Promise.all([
@@ -106,7 +117,7 @@ function useAppState() {
   };
 
   useEffect(() => {
-    if (!supabase) return;
+    if (!supabase) { void fetchCatalog(); return; }
     let mounted = true;
     const sync = async (session: Session | null, event: string) => {
       if (!mounted) return;
@@ -347,7 +358,7 @@ function useAppState() {
   const hoursLearned = Math.round(courses.flatMap(c => c.modules.flatMap(m => m.lessons)).filter(l => l.completed).reduce((n,l) => n+l.durationMinutes,0)/60*10)/10;
 
   return { currentView, setCurrentView, navigateWithParam, currentUser: { ...currentUser, hoursLearned },
-    authLoading, dataLoading, isAuthenticated, dataError, setDataError, isBackendConfigured,
+    authLoading, dataLoading, isAuthenticated, dataError, setDataError, isBackendConfigured, catalogError, catalogLoading, retryCatalog: fetchCatalog,
     login, register, logout, resetPassword, changePassword, isPasswordRecovery, updateCurrentUser, completeOnboarding,
     upgradeMembership, selectedCourseId, setSelectedCourseId, selectedLessonId, setSelectedLessonId,
     selectedChallengeId, setSelectedChallengeId, selectedCertificateId, setSelectedCertificateId,
