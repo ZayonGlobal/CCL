@@ -2,26 +2,28 @@ import React from 'react';
 import { ArrowUpRight, Check, ArrowRight } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { PublicPage, PublicActions, Cards, ChannelCard, EditorialImage, SectionHeading } from './PublicContent';
+import { PartnerCatalogue } from './PartnerCatalogue';
 export const PublicHome: React.FC = () => {
  const { setCurrentView } = useApp();
- return <PublicPage home eyebrow="Faith × Creativity × Impact" title={<>Create with<br /><em>Purpose.</em><br />Build for Eternity.</>} intro="Christian Creator Lab equips you with the skills, tools, and community to create meaningful content, grow your influence, and make a lasting impact for God’s Kingdom.">
+ return <PublicPage home eyebrow="Faith × Creativity × Impact" title={<>Create with<br /><em>Purpose.</em><br />Build with AI.</>} intro="Learn practical AI skills for Christian content, church media, digital products and creative businesses. Create with excellence, integrity and purpose.">
   <div className="ccl-focus-strip"><span>Built around your real work</span><div><span>Church media</span><span>Design & content</span><span>Business ideas</span><span>Responsible AI</span></div></div>
+  <section><SectionHeading eyebrow="Explore the learning catalogue" title="Skills for the work you are called to do." text="Explore our planned AI Village partner courses alongside CCL's own learning resources."/><PartnerCatalogue limit={6}/><button className="ccl-button ccl-button-primary" onClick={()=>setCurrentView('public_courses')}>Explore all courses <ArrowRight size={18}/></button></section>
   <section><SectionHeading eyebrow="Inside Christian Creator Lab" title="Learn. Ask. Create. Grow." text="A practical starting point for Christians who want to turn AI experiments into useful work." /><Cards items={[
    {title:'Learn the foundations',text:'Build understanding before chasing tools. Start with clear instructions, useful context, and careful review.'},
    {title:'Ask and share',text:'Bring a question or show your process in the member community. Make it easy for others to understand what you are trying.'},
    {title:'Make something useful',text:'Practise with a church announcement, a business brief, a content idea, or another task that matters to you.'},
    {title:'Use free resources',text:'Read our starting guides, try the prompt builder, and get the AI Bible from the WhatsApp channel.'},
    {title:'Build with integrity',text:'Check Scripture and factual claims. Respect privacy and permissions, and keep human judgment in the process.'},
-   {title:'Grow at your own pace',text:'Create a free account and follow learning updates. AI Foundations is open; specialist labs are coming soon.'}
+   {title:'Grow at your own pace',text:'Create a free account and follow learning updates. Explore the published catalogue and planned partner courses.'}
   ]} /></section>
   <section><SectionHeading eyebrow="From possibility to practice" title="What will you create next?" text="Start with a task that matters to you. Learn how AI can help you think, draft, and make it better." /><Cards items={[
     { title: 'Media that carries the message', text: 'Plan service announcements, develop flyer ideas, write event invitations, and shape social content that serves your church.' },
     { title: 'Content with your own voice', text: 'Organise ideas, draft captions and scripts, and edit with intention. Let the tool help you express what you actually want to say.' },
     { title: 'Ideas that move your business', text: 'Work on creative briefs, product descriptions, customer messages, and digital concepts you can develop into useful services.' }
   ]} /></section>
-  <section className="ccl-foundation"><div className="ccl-foundation-copy"><p className="ccl-eyebrow"><span className="ccl-status-dot" />The open starting point</p><h2>A strong foundation.<br />Room to grow.</h2><p>Begin with AI Foundations: understand the tools, write clearer prompts, and learn to check what they produce. The other specialist labs are coming soon.</p><ul className="ccl-check-list">{['Understand what AI can and cannot do', 'Give better instructions and useful context', 'Review, refine, and create responsibly'].map(x => <li key={x}><Check size={17} />{x}</li>)}</ul><PublicActions secondary="public_courses" label="Explore learning" /></div><div className="ccl-foundation-visual"><EditorialImage photo="creator" /><div className="ccl-foundation-tag"><span>01 / THE FOUNDATIONS</span><strong>Start curious.<br />Build confidence.</strong><ArrowUpRight size={26} /></div></div></section>
+  <section className="ccl-foundation"><div className="ccl-foundation-copy"><p className="ccl-eyebrow"><span className="ccl-status-dot" />The open starting point</p><h2>A strong foundation.<br />Room to grow.</h2><p>Begin with AI Foundations: understand the tools, write clearer prompts, and learn to check what they produce. Explore the catalogue for further learning opportunities.</p><ul className="ccl-check-list">{['Understand what AI can and cannot do', 'Give better instructions and useful context', 'Review, refine, and create responsibly'].map(x => <li key={x}><Check size={17} />{x}</li>)}</ul><PublicActions secondary="public_courses" label="Explore learning" /></div><div className="ccl-foundation-visual"><EditorialImage photo="creator" /><div className="ccl-foundation-tag"><span>01 / THE FOUNDATIONS</span><strong>Start curious.<br />Build confidence.</strong><ArrowUpRight size={26} /></div></div></section>
   <section><SectionHeading eyebrow="A simple way to begin" title="Bring an idea. Build a skill." /><div className="ccl-steps ccl-joining-steps">{[
-    ['01', 'Join free', 'Create your CCL account. There is no subscription or payment step.'],
+    ['01', 'Join free', 'Create your CCL account. Free account creation does not require payment.'],
     ['02', 'Confirm your email address', 'Enter the email code to open your personal workspace.'],
     ['03', 'Choose your starting point', 'Bring a caption, announcement, design idea, or business problem to practise with.'],
     ['04', 'Practise and share', 'Check the result, improve it, and apply your creative judgment before sharing.']

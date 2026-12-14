@@ -14,7 +14,7 @@ export function EditorialImage({ photo, className = '', eager = false }: { photo
 export function PublicPage({ eyebrow, title, intro, children, photo, home = false }: { eyebrow: string; title: React.ReactNode; intro: string; children: React.ReactNode; photo?: Photo; home?: boolean }) {
   const image = photo ?? (/Church|About/.test(eyebrow) ? 'team' : /Membership|Questions/.test(eyebrow) ? 'study' : 'creator');
   return <div className={`ccl-public ${home ? 'ccl-public-home' : ''}`}><section className="ccl-container ccl-hero">
-    <div className="ccl-hero-copy"><p className="ccl-eyebrow"><span className="ccl-status-dot" />{eyebrow}</p><h1>{title}</h1><p className="ccl-intro">{intro}</p><PublicActions primaryLabel={home ? 'Start free' : undefined} /><div className="ccl-hero-notes"><span><Check size={14} />Currently free · No payment step</span><span><Check size={14} />Faith-led creativity</span></div></div>
+    <div className="ccl-hero-copy"><p className="ccl-eyebrow"><span className="ccl-status-dot" />{eyebrow}</p><h1>{title}</h1><p className="ccl-intro">{intro}</p><PublicActions primaryLabel={home ? 'Start free' : undefined} /><div className="ccl-hero-notes"><span><Check size={14} />Free account creation</span><span><Check size={14} />Faith-led creativity</span></div></div>
     <div className="ccl-hero-visual"><EditorialImage photo={image} eager /><div className="ccl-image-label"><span>{image === 'team' ? 'Learn together. Create with purpose.' : image === 'study' ? 'Let faith guide what you create.' : 'Use your gifts to make a difference in this generation.'}</span><ArrowUpRight size={20} /></div></div>
   </section><div className="ccl-container ccl-page-body">{children}</div></div>;
 }
