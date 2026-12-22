@@ -48,6 +48,7 @@ export type AppView =
 export interface NotificationItem { id: string; title: string; message: string; time: string; read: boolean; type: string; targetView?: AppView }
 
 function useAppState() {
+  const [learningLab, setLearningLab] = useState('all');
   const [currentView, navigate] = useState<AppView>('public_home');
   const [currentUser, setCurrentUser] = useState<UserProfile>(emptyProfile);
   const [authLoading, setAuthLoading] = useState(isBackendConfigured);
@@ -184,6 +185,7 @@ function useAppState() {
     if (view === 'admin' && !isAdmin(currentUser.role)) { setDataError('Administrator access is required.'); return; }
     if (view === 'dashboard') view = roleHome(currentUser.role);
     if (view === 'mentor' && currentUser.role !== 'mentor' && !isAdmin(currentUser.role)) { setDataError('Mentor access is required.'); return; }
+    if (view === 'learn') setLearningLab('all');
     navigate(view); window.scrollTo({ top: 0, behavior: 'smooth' });
   };
   const navigateWithParam = (view: AppView, id?: string) => {
@@ -191,6 +193,7 @@ function useAppState() {
     if (view === 'challenge_detail' && id) setSelectedChallengeId(id);
     if (view === 'verify_certificate' && id) setSelectedCertificateId(id);
     setCurrentView(view);
+    if (view === 'learn') setLearningLab(id || 'all');
   };
   const requireUser = () => {
     if (!isAuthenticated || !currentUser.id) throw new Error('Please sign in first.');
@@ -357,7 +360,7 @@ function useAppState() {
   const notifications: NotificationItem[] = [];
   const hoursLearned = Math.round(courses.flatMap(c => c.modules.flatMap(m => m.lessons)).filter(l => l.completed).reduce((n,l) => n+l.durationMinutes,0)/60*10)/10;
 
-  return { currentView, setCurrentView, navigateWithParam, currentUser: { ...currentUser, hoursLearned },
+  return { currentView, setCurrentView, navigateWithParam, learningLab, setLearningLab, currentUser: { ...currentUser, hoursLearned },
     authLoading, dataLoading, isAuthenticated, dataError, setDataError, isBackendConfigured, catalogError, catalogLoading, retryCatalog: fetchCatalog,
     login, register, logout, resetPassword, changePassword, isPasswordRecovery, updateCurrentUser, completeOnboarding,
     upgradeMembership, selectedCourseId, setSelectedCourseId, selectedLessonId, setSelectedLessonId,

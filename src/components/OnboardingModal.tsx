@@ -282,7 +282,7 @@ export const OnboardingModal: React.FC = () => {
               </div>
               <p className="text-[11px] text-zinc-600">
                 Level: <strong className="text-zinc-900">{currentSkillLevel}</strong> · Labs:{' '}
-                <strong className="text-zinc-900">AI Foundations + Design Lab</strong>
+                <strong className="text-zinc-900">AI Foundations + your chosen learning path</strong>
               </p>
             </div>
 

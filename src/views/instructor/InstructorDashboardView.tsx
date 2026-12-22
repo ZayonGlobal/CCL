@@ -2,7 +2,8 @@ import { WorkspaceHeader, WorkspaceStat } from '../../components/WorkspaceHeader
 import { LoadingSymbol } from '../../components/LoadingSymbol';
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
-import { LABS } from '../../data/seedData';
+import { LABS as LEGACY_LABS } from '../../data/seedData';
+import { LEARNING_LABS as LABS, isActiveLab } from '../../config/learningLabs';
 import { isAdmin } from '../../services/data';
 import { safeUrl, errorMessage } from '../../services/supabase';
 import type { Course, Module, Lesson, MembershipTier } from '../../types';
@@ -70,7 +71,7 @@ export const InstructorDashboardView: React.FC = () => {
         <label className="block text-sm">Short description<textarea required maxLength={500} className={field} value={editing.shortDesc} onChange={e => patch({ shortDesc: e.target.value })} /></label>
         <label className="block text-sm">Full description<textarea maxLength={10000} className={field} value={editing.fullDesc || ''} onChange={e => patch({ fullDesc: e.target.value })} /></label>
         <div className="grid sm:grid-cols-2 gap-4">
-          <label className="text-sm">Learning lab<select className={field} value={editing.labId} onChange={e => { const lab = LABS.find(l => l.id === e.target.value)!; patch({ labId: lab.id, labName: lab.name }); }}>{LABS.map(l => <option key={l.id} value={l.id}>{l.name}</option>)}</select></label>
+          <label className="text-sm">Learning lab<select className={field} value={editing.labId} onChange={e => { const lab = LABS.find(l => l.id === e.target.value) || LEGACY_LABS.find(l => l.id === e.target.value); if(lab) patch({ labId: lab.id, labName: lab.name }); }}>{!isActiveLab(editing.labId) && <option value={editing.labId}>{LEGACY_LABS.find(l=>l.id===editing.labId)?.name || editing.labName} (archived)</option>}{LABS.map(l => <option key={l.id} value={l.id}>{l.name}</option>)}</select></label>
           <label className="text-sm">Difficulty<select className={field} value={editing.difficulty} onChange={e => patch({ difficulty: e.target.value as Course['difficulty'] })}>{['Beginner','Intermediate','Advanced'].map(v => <option key={v}>{v}</option>)}</select></label>
           <label className="text-sm">Membership access<select className={field} value={editing.membershipAccess} onChange={e => patch({ membershipAccess: e.target.value as MembershipTier })}>{['free','creator','builder','pro','teams'].map(v => <option key={v}>{v}</option>)}</select></label>
           <label className="text-sm">Thumbnail URL<input className={field} value={editing.thumbnail} onChange={e => patch({ thumbnail: e.target.value })} /></label>

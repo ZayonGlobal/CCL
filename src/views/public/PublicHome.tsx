@@ -2,12 +2,12 @@ import React from 'react';
 import { ArrowUpRight, Check, ArrowRight } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { PublicPage, PublicActions, Cards, ChannelCard, EditorialImage, SectionHeading } from './PublicContent';
-import { PartnerCatalogue } from './PartnerCatalogue';
+import { LEARNING_LABS, partnerCoursesFor } from '../../config/learningLabs';
 export const PublicHome: React.FC = () => {
  const { setCurrentView } = useApp();
  return <PublicPage home eyebrow="Faith × Creativity × Impact" title={<>Create with<br /><em>Purpose.</em><br />Build with AI.</>} intro="Learn practical AI skills for Christian content, church media, digital products and creative businesses. Create with excellence, integrity and purpose.">
   <div className="ccl-focus-strip"><span>Built around your real work</span><div><span>Church media</span><span>Design & content</span><span>Business ideas</span><span>Responsible AI</span></div></div>
-  <section><SectionHeading eyebrow="Explore the learning catalogue" title="Skills for the work you are called to do." text="Explore our planned AI Village partner courses alongside CCL's own learning resources."/><PartnerCatalogue limit={6}/><button className="ccl-button ccl-button-primary" onClick={()=>setCurrentView('public_courses')}>Explore all courses <ArrowRight size={18}/></button></section>
+  <section><SectionHeading eyebrow="Explore the learning catalogue" title="Skills for the work you are called to do." text="Explore five focused labs with our planned AI Village partner courses and CCL learning resources."/><Cards items={LEARNING_LABS.map(lab=>({title:lab.name,text:lab.description+' '+partnerCoursesFor(lab.id).length+' planned partner course(s).'}))}/><button className="ccl-button ccl-button-primary" onClick={()=>setCurrentView('public_labs')}>Explore all labs <ArrowRight size={18}/></button></section>
   <section><SectionHeading eyebrow="Inside Christian Creator Lab" title="Learn. Ask. Create. Grow." text="A practical starting point for Christians who want to turn AI experiments into useful work." /><Cards items={[
    {title:'Learn the foundations',text:'Build understanding before chasing tools. Start with clear instructions, useful context, and careful review.'},
    {title:'Ask and share',text:'Bring a question or show your process in the member community. Make it easy for others to understand what you are trying.'},

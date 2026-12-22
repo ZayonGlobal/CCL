@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { useApp } from '../../context/AppContext';
-import { LABS } from '../../data/seedData';
+import { LEARNING_LABS, isActiveLab } from '../../config/learningLabs';
+import { PartnerCatalogue } from '../public/PartnerCatalogue';
 import {
   Search,
   Filter,
@@ -14,15 +15,16 @@ import {
 import { LabId, LearningLevel } from '../../types';
 
 export const LearnView: React.FC = () => {
-  const { courses, navigateWithParam, enrollInCourse } = useApp();
+  const { courses, navigateWithParam, enrollInCourse, learningLab: selectedLab, setLearningLab: setSelectedLab } = useApp();
 
-  const [selectedLab, setSelectedLab] = useState<string>('all');
   const [selectedLevel, setSelectedLevel] = useState<string>('all');
   const [selectedDifficulty, setSelectedDifficulty] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
 
   const filteredCourses = useMemo(() => {
     return courses.filter((c) => {
+      if ((!c.published || !c.ownerId) && !c.isEnrolled) return false;
+      if (!isActiveLab(c.labId) && !c.isEnrolled) return false;
       if (selectedLab !== 'all' && c.labId !== selectedLab) return false;
       if (selectedLevel !== 'all' && c.level !== selectedLevel) return false;
       if (selectedDifficulty !== 'all' && c.difficulty !== selectedDifficulty) return false;
@@ -49,8 +51,7 @@ export const LearnView: React.FC = () => {
           Practical Creator & AI Academy
         </h1>
         <p className="text-xs sm:text-sm text-zinc-600 mt-2 max-w-2xl">
-          Zero-fluff, outcome-focused curriculum. Every course includes hands-on prompt templates,
-          deliverables, and mentor review.
+          Browse published CCL courses and discover planned AI Village partner learning paths.
         </p>
       </div>
 
@@ -78,10 +79,10 @@ export const LearnView: React.FC = () => {
               onChange={(e) => setSelectedLab(e.target.value)}
               className="rounded-lg border border-gray-200 bg-[#f7f8fa] px-2.5 py-1.5 text-zinc-800 focus:outline-none"
             >
-              <option value="all">All 10 Labs</option>
-              {LABS.map((l) => (
-                <option key={l.id} value={l.id} disabled={l.id !== 'ai-foundations'}>
-                  {l.name}{l.id !== 'ai-foundations' ? ' — Coming soon' : ''}
+              <option value="all">All labs</option>
+              {LEARNING_LABS.map((l) => (
+                <option key={l.id} value={l.id}>
+                  {l.name}
                 </option>
               ))}
             </select>
@@ -246,6 +247,7 @@ export const LearnView: React.FC = () => {
           </p>
         </div>
       )}
+      <section className="ccl-public space-y-4"><h2 className="font-serif-ccl text-2xl font-bold">Planned AI Village partner courses</h2><p className="text-sm text-zinc-600">Search and lab filters apply to this catalogue. Level and difficulty filters apply to published courses only.</p><PartnerCatalogue query={searchQuery} labId={selectedLab}/></section>
     </div>
   );
 };

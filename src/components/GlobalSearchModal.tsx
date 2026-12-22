@@ -11,7 +11,8 @@ import {
   ArrowRight,
   ExternalLink,
 } from 'lucide-react';
-import { LABS, AI_TOOLS } from '../data/seedData';
+import { AI_TOOLS } from '../data/seedData';
+import { LEARNING_LABS as LABS, isActiveLab } from '../config/learningLabs';
 
 export const GlobalSearchModal: React.FC = () => {
   const {
@@ -31,7 +32,7 @@ export const GlobalSearchModal: React.FC = () => {
     const q = query.toLowerCase();
 
     const matchedCourses = courses.filter(
-      (c) => c.title.toLowerCase().includes(q) || c.shortDesc.toLowerCase().includes(q)
+      (c) => (isActiveLab(c.labId) || c.isEnrolled) && (c.title.toLowerCase().includes(q) || c.shortDesc.toLowerCase().includes(q))
     );
     const matchedPrompts = prompts.filter(
       (p) =>
@@ -46,7 +47,7 @@ export const GlobalSearchModal: React.FC = () => {
       (c) => c.title.toLowerCase().includes(q) || c.description.toLowerCase().includes(q)
     );
     const matchedLabs = LABS.filter(
-      (l) => l.name.toLowerCase().includes(q) || l.shortDesc.toLowerCase().includes(q)
+      (l) => l.name.toLowerCase().includes(q) || l.description.toLowerCase().includes(q)
     );
     const matchedTools = AI_TOOLS.filter(
       (t) => t.name.toLowerCase().includes(q) || t.useCase.toLowerCase().includes(q)

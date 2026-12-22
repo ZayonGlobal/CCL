@@ -34,6 +34,7 @@ export const Navbar: React.FC = () => {
   const navLinks: { label: string; view: AppView }[] = [
     { label: 'Home', view: 'public_home' },
     { label: 'Courses', view: 'public_courses' },
+    { label: 'Labs', view: 'public_labs' },
     { label: 'Community', view: 'public_community' },
     { label: 'Guides & Tools', view: 'public_resources' },
     { label: 'Churches', view: 'public_churches' },

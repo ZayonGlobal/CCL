@@ -1,4 +1,5 @@
 import { WorkspaceHeader } from '../../components/WorkspaceHeader';
+import { isActiveLab } from '../../config/learningLabs';
 import React from 'react';
 import { useApp } from '../../context/AppContext';
 import { ArrowRight, BookOpen, FolderGit2, Users, Clock } from 'lucide-react';
@@ -7,7 +8,7 @@ export const DashboardView: React.FC = () => {
   const { currentUser, courses, projects, challenges, navigateWithParam, setCurrentView } = useApp();
   const enrolled = courses.filter(c => c.isEnrolled);
   const completed = enrolled.filter(c => c.progressPercent === 100).length;
-  const available = courses.filter(c => c.published && !c.isEnrolled);
+  const available = courses.filter(c => c.published && !c.isEnrolled && isActiveLab(c.labId));
   return <div className="space-y-6 pb-16 text-zinc-900">
     <WorkspaceHeader eyebrow="Your Creator Lab" title={`Welcome, ${currentUser.firstName || 'Creator'}.`} description="Make space to learn, create, and build with purpose. Your next step starts here." action={<button onClick={()=>setCurrentView('learn')} className="rounded-full bg-black text-white px-6 py-3 text-sm font-semibold inline-flex gap-2 items-center">Explore courses<ArrowRight className="h-4 w-4"/></button>}/>
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">{[

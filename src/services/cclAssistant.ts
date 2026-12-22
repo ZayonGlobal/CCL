@@ -84,29 +84,28 @@ export async function askCclAssistant(
 
   if (lower.includes('church') || lower.includes('media') || lower.includes('pastor') || lower.includes('sermon')) {
     return {
-      text: "In our Ministry Lab, we emphasize that AI is an operational assistant—it can transcribe, summarize notes, and draft social slides in minutes, freeing up your media team for personal relationship and prayer. Remember: always have human eyes verify theology and scripture citations before publishing!",
+      text: "At CCL, we emphasize that AI is an operational assistant—it can transcribe, summarize notes, and draft social slides in minutes, freeing up your media team for personal relationship and prayer. Remember: always have human eyes verify theology and scripture citations before publishing!",
       action: {
-        label: 'View Church Media AI Course',
-        view: 'course_detail',
-        paramId: 'crs_church_media_teams',
+        label: 'Explore learning labs',
+        view: 'labs',
       },
     };
   }
 
   if (lower.includes('freelanc') || lower.includes('client') || lower.includes('price') || lower.includes('business')) {
     return {
-      text: "In the Business Lab ('Freelancing With AI'), Babatunde Williams teaches value-based project pricing instead of charging by the hour. When using AI tools to work 4x faster, billing by the hour penalizes your efficiency. Focus on the business outcome you deliver to your client.",
+      text: "A useful principle for creative businesses is value-based project pricing instead of charging by the hour. When using AI tools to work 4x faster, billing by the hour penalizes your efficiency. Focus on the business outcome you deliver to your client.",
       action: {
-        label: 'View Freelancing Course',
-        view: 'course_detail',
-        paramId: 'crs_freelancing_with_ai',
+        label: 'Explore Business Lab',
+        view: 'learn',
+        paramId: 'business',
       },
     };
   }
 
   if (lower.includes('vibe') || lower.includes('code') || lower.includes('web') || lower.includes('app')) {
     return {
-      text: "Vibe coding allows you to build custom church portals, event RSVP systems, and digital tools by directing AI code editors like Cursor and Claude. Start in our Web & Build Lab to see real end-to-end demonstrations.",
+      text: "Vibe coding allows you to build custom church portals, event RSVP systems, and digital tools by directing AI code editors like Cursor and Claude. Explore our Web & Build Lab for planned learning paths.",
       action: {
         label: 'Explore Web & Build Lab',
         view: 'learn',
@@ -115,7 +114,7 @@ export async function askCclAssistant(
   }
 
   return {
-    text: "Welcome to Christian Creator Lab. As your learning assistant, I can help you find relevant courses across our 10 Labs, refine your prompts for Midjourney and Gemini, or clarify technical concepts. What are you building or studying today?",
+    text: "Welcome to Christian Creator Lab. As your learning assistant, I can help you find relevant courses across our five learning labs, refine your prompts for Midjourney and Gemini, or clarify technical concepts. What are you building or studying today?",
     action: {
       label: 'Browse Course Library',
       view: 'learn',

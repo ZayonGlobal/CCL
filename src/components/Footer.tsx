@@ -46,7 +46,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <button onClick={() => handleNav('public_labs')} className="hover:text-black">
-                  10 Learning Labs
+                  5 Learning Labs
                 </button>
               </li>
               <li>
