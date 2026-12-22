@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { useApp } from '../../context/AppContext';
 import { LEARNING_LABS, isActiveLab } from '../../config/learningLabs';
-import { PartnerCatalogue } from '../public/PartnerCatalogue';
+import { CourseDirectory } from '../public/CourseDirectory';
 import {
   Search,
   Filter,
@@ -51,7 +51,7 @@ export const LearnView: React.FC = () => {
           Practical Creator & AI Academy
         </h1>
         <p className="text-xs sm:text-sm text-zinc-600 mt-2 max-w-2xl">
-          Browse published CCL courses and discover planned AI Village partner learning paths.
+          Browse available CCL courses and discover learning paths by lab.
         </p>
       </div>
 
@@ -247,7 +247,7 @@ export const LearnView: React.FC = () => {
           </p>
         </div>
       )}
-      <section className="ccl-public space-y-4"><h2 className="font-serif-ccl text-2xl font-bold">Planned AI Village partner courses</h2><p className="text-sm text-zinc-600">Search and lab filters apply to this catalogue. Level and difficulty filters apply to published courses only.</p><PartnerCatalogue query={searchQuery} labId={selectedLab}/></section>
+      <section className="ccl-public space-y-4"><h2 className="font-serif-ccl text-2xl font-bold">CCL course directory</h2><p className="text-sm text-zinc-600">Search and lab filters apply to this catalogue. Level and difficulty filters apply to published courses only.</p><CourseDirectory query={searchQuery} labId={selectedLab}/></section>
     </div>
   );
 };

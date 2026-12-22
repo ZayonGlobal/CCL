@@ -105,7 +105,7 @@ export async function askCclAssistant(
 
   if (lower.includes('vibe') || lower.includes('code') || lower.includes('web') || lower.includes('app')) {
     return {
-      text: "Vibe coding allows you to build custom church portals, event RSVP systems, and digital tools by directing AI code editors like Cursor and Claude. Explore our Web & Build Lab for planned learning paths.",
+      text: "Vibe coding allows you to build custom church portals, event RSVP systems, and digital tools by directing AI code editors like Cursor and Claude. Explore our Web & Build Lab for learning paths.",
       action: {
         label: 'Explore Web & Build Lab',
         view: 'learn',

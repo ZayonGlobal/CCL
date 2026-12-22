@@ -2,19 +2,19 @@ import React from 'react';
 import { ArrowUpRight, Check, ArrowRight } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { PublicPage, PublicActions, Cards, ChannelCard, EditorialImage, SectionHeading } from './PublicContent';
-import { LEARNING_LABS, partnerCoursesFor } from '../../config/learningLabs';
+import { LEARNING_LABS, catalogueCoursesFor } from '../../config/learningLabs';
 export const PublicHome: React.FC = () => {
  const { setCurrentView } = useApp();
  return <PublicPage home eyebrow="Faith × Creativity × Impact" title={<>Create with<br /><em>Purpose.</em><br />Build with AI.</>} intro="Learn practical AI skills for Christian content, church media, digital products and creative businesses. Create with excellence, integrity and purpose.">
   <div className="ccl-focus-strip"><span>Built around your real work</span><div><span>Church media</span><span>Design & content</span><span>Business ideas</span><span>Responsible AI</span></div></div>
-  <section><SectionHeading eyebrow="Explore the learning catalogue" title="Skills for the work you are called to do." text="Explore five focused labs with our planned AI Village partner courses and CCL learning resources."/><Cards items={LEARNING_LABS.map(lab=>({title:lab.name,text:lab.description+' '+partnerCoursesFor(lab.id).length+' planned partner course(s).'}))}/><button className="ccl-button ccl-button-primary" onClick={()=>setCurrentView('public_labs')}>Explore all labs <ArrowRight size={18}/></button></section>
+  <section><SectionHeading eyebrow="Explore the learning catalogue" title="Skills for the work you are called to do." text="Explore five focused labs with practical courses and learning resources."/><Cards items={LEARNING_LABS.map(lab=>({title:lab.name,text:lab.description+' '+catalogueCoursesFor(lab.id).length+' '+(catalogueCoursesFor(lab.id).length === 1 ? 'course' : 'courses')+'.'}))}/><button className="ccl-button ccl-button-primary" onClick={()=>setCurrentView('public_labs')}>Explore all labs <ArrowRight size={18}/></button></section>
   <section><SectionHeading eyebrow="Inside Christian Creator Lab" title="Learn. Ask. Create. Grow." text="A practical starting point for Christians who want to turn AI experiments into useful work." /><Cards items={[
    {title:'Learn the foundations',text:'Build understanding before chasing tools. Start with clear instructions, useful context, and careful review.'},
    {title:'Ask and share',text:'Bring a question or show your process in the member community. Make it easy for others to understand what you are trying.'},
    {title:'Make something useful',text:'Practise with a church announcement, a business brief, a content idea, or another task that matters to you.'},
    {title:'Use free resources',text:'Read our starting guides, try the prompt builder, and get the AI Bible from the WhatsApp channel.'},
    {title:'Build with integrity',text:'Check Scripture and factual claims. Respect privacy and permissions, and keep human judgment in the process.'},
-   {title:'Grow at your own pace',text:'Create a free account and follow learning updates. Explore the published catalogue and planned partner courses.'}
+   {title:'Grow at your own pace',text:'Create a free account and follow learning updates. Discover learning paths and courses in the CCL catalogue.'}
   ]} /></section>
   <section><SectionHeading eyebrow="From possibility to practice" title="What will you create next?" text="Start with a task that matters to you. Learn how AI can help you think, draft, and make it better." /><Cards items={[
     { title: 'Media that carries the message', text: 'Plan service announcements, develop flyer ideas, write event invitations, and shape social content that serves your church.' },

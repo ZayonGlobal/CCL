@@ -6,7 +6,7 @@ import { CheckCircle2, Mail, MessageSquare, Users, Send } from 'lucide-react';
 import { PublicPage, PublicActions } from './PublicContent';
 const faqs = [
   ['Who is CCL for?', 'Christians who want to use AI for creative work: beginners, designers, writers, video creators, church media volunteers, and people building businesses. You do not need a coding background to start with AI Foundations.'],
-  ['Which labs can I use now?', 'CCL has five learning labs: AI Foundations, Video, Web & Build, Automation, and Business. AI Foundations is our starting point. AI Village partner courses are planned and not yet open for CCL enrolment. Published course pages show their own access requirements.'],
+  ['Which labs can I use now?', 'CCL has five learning labs: AI Foundations, Video, Web & Build, Automation, and Business. AI Foundations is our starting point. Explore the course directory and contact CCL for enrolment details. Published course pages show their own access requirements.'],
   ['Where do I get the AI Bible?', 'Join the Christian Creator Lab WhatsApp channel using the link on this website. The free AI Bible and loads of other helpful AI and creative resources are in the channel.'],
   ['How do I create an account?', 'Choose Create a free account, enter your details and matching passwords, then enter the verification code sent to your email. Your dashboard opens after your email is verified. Check your spam folder if the email is missing.'],
   ['Does AI replace prayer or studying Scripture?', 'No. Use AI as a tool for drafting, organising, and creative work. Check Bible quotations in your chosen translation, review teaching carefully, and keep spiritual discernment and pastoral responsibility with people.'],
